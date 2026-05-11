@@ -1,0 +1,282 @@
+/* =============================================
+   1. Variáveis e Estilos Globais (Reset)
+   ============================================= */
+
+:root {
+    --cor-primaria: #007bff;
+    --cor-primaria-hover: #0056b3;
+    --cor-sucesso: #28a745;
+    --cor-sucesso-hover: #218838;
+    --cor-perigo: #dc3545;
+    --cor-fundo-perigo: #f8d7da;
+    --cor-fundo: #f4f7f6;
+    --cor-superficie: #ffffff;
+    --cor-borda: #dee2e6;
+    --cor-texto-principal: #343a40;
+    --cor-texto-secundario: #6c757d;
+    --sombra-caixa: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --raio-borda: 8px;
+    --fonte-principal: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* =============================================
+   2. Layout Principal e Títulos
+   ============================================= */
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-caixa);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--cor-texto-principal);
+}
+
+.header-links a {
+    text-decoration: none;
+    color: var(--cor-primaria);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: var(--raio-borda);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header-links a:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-superficie);
+}
+
+
+/* =============================================
+   3. Estilos da Tabela
+   ============================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: var(--raio-borda);
+    overflow: hidden; /* Garante que o raio da borda afete as células */
+    box-shadow: var(--sombra-caixa);
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+thead th {
+    background-color: var(--cor-fundo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+}
+
+tbody tr {
+    background-color: var(--cor-superficie);
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.baixo-estoque {
+    background-color: var(--cor-fundo-perigo) !important;
+    color: #721c24;
+    font-weight: 600;
+}
+
+
+/* =============================================
+   4. Ações e Controles de Formulário
+   ============================================= */
+
+.btn, button, a[href^="?editar"] {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--raio-borda);
+    font-family: var(--fonte-principal);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn:active, button:active, a[href^="?editar"]:active {
+    transform: scale(0.98);
+}
+
+a[href^="?editar"] {
+    background-color: var(--cor-primaria);
+    color: #fff;
+}
+a[href^="?editar"]:hover {
+    background-color: var(--cor-primaria-hover);
+    color: #fff;
+}
+
+button[type="submit"] {
+    background-color: var(--cor-sucesso);
+    color: #fff;
+}
+button[type="submit"]:hover {
+    background-color: var(--cor-sucesso-hover);
+}
+
+.qtd-controle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.qtd-controle button {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-secundario);
+    border: 1px solid var(--cor-borda);
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0;
+}
+.qtd-controle button:hover {
+    background-color: #e2e6ea;
+}
+
+.qtd-controle button:first-of-type {
+    border-radius: var(--raio-borda) 0 0 var(--raio-borda);
+}
+
+.qtd-controle button:last-of-type {
+    border-radius: 0 var(--raio-borda) var(--raio-borda) 0;
+}
+
+.qtd-controle input[type="number"] {
+    width: 60px;
+    height: 40px;
+    text-align: center;
+    border: 1px solid var(--cor-borda);
+    border-left: none;
+    border-right: none;
+    font-size: 1rem;
+    font-weight: 600;
+    -moz-appearance: textfield;
+}
+
+.qtd-controle input[type="number"]::-webkit-outer-spin-button,
+.qtd-controle input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+/* =============================================
+   5. Estilos do Formulário de Busca
+   ============================================= */
+
+.form-busca {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-busca input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    font-size: 1rem;
+    font-family: var(--fonte-principal);
+}
+
+.form-busca input[type="text"]:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+
+/* =============================================
+   6. Responsividade
+   ============================================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 16px;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+    
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    
+    th, td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .qtd-controle button {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    .qtd-controle input[type="number"] {
+        width: 50px;
+        height: 35px;
+    }
+}

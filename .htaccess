@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Redireciona index.php para /
+RewriteCond %{THE_REQUEST} \s/index\.php [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# Redireciona qualquer .php para a versão sem .php na URL
+RewriteCond %{THE_REQUEST} \s/([^\s]+)\.php[\s?] [NC]
+RewriteRule ^([^\./]+)\.php$ /$1 [R=301,L]
+
+# Reescreve internamente URLs sem .php (ex: /sobre → sobre.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\./]+)$ $1.php [L]
